@@ -148,5 +148,7 @@
     return s + '</svg>';
   }
 
-  root.ZoeiraWidgets = { rosacea, partesRosacea, carteirinha, selo, radar, esc, COR };
-})(window);
+  const api = { rosacea, partesRosacea, carteirinha, selo, radar, esc, COR };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.ZoeiraWidgets = api;
+})(typeof window !== 'undefined' ? window : globalThis);

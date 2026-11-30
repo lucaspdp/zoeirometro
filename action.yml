@@ -1,0 +1,55 @@
+name: Zoeirômetro
+description: Atualiza os widgets do Zoeirômetro (carteirinha, radar e selo) no seu repositório
+author: lucaspdp
+branding:
+  icon: award
+  color: yellow
+
+inputs:
+  username:
+    description: Usuário do GitHub a analisar
+    default: ${{ github.repository_owner }}
+  lang:
+    description: Idioma dos widgets (pt, en ou es)
+    default: pt
+  output-dir:
+    description: Pasta onde os SVGs são gravados
+    default: .
+  commit:
+    description: Faz commit e push quando algum widget muda
+    default: 'true'
+  commit-message:
+    description: Mensagem do commit
+    default: Atualiza widgets do Zoeirômetro
+  token:
+    description: Token usado para ler a API do GitHub
+    default: ${{ github.token }}
+
+runs:
+  using: composite
+  steps:
+    - name: Gerar widgets
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.token }}
+        ZR_USUARIO: ${{ inputs.username }}
+        ZR_IDIOMA: ${{ inputs.lang }}
+        ZR_PASTA: ${{ inputs.output-dir }}
+      run: node "$GITHUB_ACTION_PATH/scripts/gerar-widgets.js"
+
+    - name: Commit
+      if: inputs.commit == 'true'
+      shell: bash
+      env:
+        ZR_PASTA: ${{ inputs.output-dir }}
+        ZR_MENSAGEM: ${{ inputs.commit-message }}
+      run: |
+        git add "$ZR_PASTA"/zoeirometro-*.svg
+        if git diff --cached --quiet; then
+          echo "Nada mudou."
+          exit 0
+        fi
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git commit -m "$ZR_MENSAGEM"
+        git push
