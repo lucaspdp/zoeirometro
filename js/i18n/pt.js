@@ -80,7 +80,7 @@
       selo: 'Dono do cartório',
       alta: 'O dono do cartório foi examinado pelo próprio cartório e, vejam só, passou. A corregedoria já foi avisada. Ponto extra ele pediu, mas não levou.',
       baixa: 'Nem sendo dono do cartório conseguiu nota boa. Pelo menos fica provado que aqui ninguém compra laudo. Ponto extra ele pediu, mas não levou.',
-      widget: 'Autor do Zoeirômetro',
+      pedido: 'Pediu ponto extra e não levou',
     },
 
     faixas: [

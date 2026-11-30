@@ -308,7 +308,7 @@
     const escudo = `[![Zoeirômetro ${l.nota}/100](https://img.shields.io/badge/${encodeURIComponent('Zoeirômetro')}-${l.nota}%2F100-${cor}?style=flat-square)](${pagina})`;
 
     const lista = [
-      { id: 'carteirinha', svg: W.carteirinha(l, l.autor ? Object.assign({ autor: L.autor.widget }, L.widget) : L.widget, avatar), inclina: true },
+      { id: 'carteirinha', svg: W.carteirinha(l, l.autor ? Object.assign({ autor: L.autor }, L.widget) : L.widget, avatar), inclina: true },
       { id: 'radar', svg: W.radar(l, L.widget) },
       { id: 'selo', svg: W.selo(l, L.widget), escudo },
     ];

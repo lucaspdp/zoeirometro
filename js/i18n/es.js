@@ -80,7 +80,7 @@
       selo: 'Dueño de la notaría',
       alta: 'Al dueño de la notaría lo examinó su propia notaría y, miren nada más, aprobó. Asuntos internos ya fue avisado. Pidió puntos extra y no se los dieron.',
       baixa: 'Ni siendo el dueño de la notaría sacó buena nota. Al menos queda probado que aquí nadie compra un dictamen. Pidió puntos extra y no se los dieron.',
-      widget: 'Autor de Zoeirômetro',
+      pedido: 'Pidió puntos extra y no se los dieron',
     },
 
     faixas: [

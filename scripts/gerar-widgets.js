@@ -53,7 +53,7 @@ async function avatar(url) {
   }
 
   const l = Z.analisar(user, repos, Date.now(), L);
-  const t = l.autor ? Object.assign({ autor: L.autor.widget }, L.widget) : L.widget;
+  const t = l.autor ? Object.assign({ autor: L.autor }, L.widget) : L.widget;
   const arquivos = {
     'zoeirometro-carteirinha.svg': W.carteirinha(l, t, await avatar(user.avatar_url)),
     'zoeirometro-radar.svg': W.radar(l, L.widget),

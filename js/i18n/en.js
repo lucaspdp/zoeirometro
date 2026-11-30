@@ -81,7 +81,7 @@
       selo: 'Owner of the office',
       alta: 'The owner of this office got examined by the office itself and, what do you know, passed. Internal affairs has been notified. Extra points were requested and denied.',
       baixa: 'Even owning the office was not enough for a good score. At least it proves nobody buys a report here. Extra points were requested and denied.',
-      widget: 'Author of Zoeirômetro',
+      pedido: 'Asked for extra points, got none',
     },
 
     faixas: [

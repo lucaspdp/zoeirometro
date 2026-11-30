@@ -81,11 +81,16 @@
     s += `<text x="126" y="98" font-family="${SERIFA}" font-size="25" fill="${COR.papel}">${esc(cortar(l.nome, 19))}</text>`;
     s += `<text x="126" y="121" font-family="${SEM}" font-size="14" fill="${COR.papel}" fill-opacity="0.7">@${esc(l.login)}</text>`;
 
-    if (t.autor) s += `<text x="126" y="141" font-family="${SERIFA}" font-style="italic" font-size="13" fill="${COR.ouroClaro}">${esc(t.autor)}</text>`;
+    if (t.autor) s += `<text x="126" y="141" font-family="${SERIFA}" font-style="italic" font-size="13" fill="${COR.ouroClaro}">${esc(t.autor.pedido)}</text>`;
     s += `<text x="32" y="186" font-family="${SERIFA}" font-style="italic" font-size="21" fill="${COR.ouroClaro}">${esc(l.titulo)}</text>`;
     const cw = l.carimbo.length * 8.4 + 28;
     s += `<g transform="rotate(-4 ${32 + cw / 2} 218)"><rect x="32" y="202" width="${cw.toFixed(0)}" height="30" rx="4" fill="none" stroke="${COR.carmim}" stroke-width="2"/>
 <text x="${(32 + cw / 2).toFixed(0)}" y="222" text-anchor="middle" font-family="${SERIFA}" font-weight="bold" font-style="italic" font-size="15" fill="#e2557b">${esc(l.carimbo)}</text></g>`;
+    if (t.autor) {
+      const ax = 32 + cw + 16, aw = t.autor.selo.length * 8.4 + 28;
+      s += `<g transform="rotate(3 ${(ax + aw / 2).toFixed(0)} 218)"><rect x="${ax.toFixed(0)}" y="202" width="${aw.toFixed(0)}" height="30" rx="4" fill="none" stroke="${COR.ouroClaro}" stroke-width="2"/>
+<text x="${(ax + aw / 2).toFixed(0)}" y="222" text-anchor="middle" font-family="${SERIFA}" font-weight="bold" font-style="italic" font-size="15" fill="${COR.ouroClaro}">${esc(t.autor.selo)}</text></g>`;
+    }
 
     s += `<circle cx="472" cy="128" r="58" fill="${COR.mesa}" fill-opacity="0.82" stroke="${COR.ouro}"/>`;
     s += `<text x="472" y="146" text-anchor="middle" font-family="${SERIFA}" font-size="58" fill="${COR.papel}">${l.nota}</text>`;
