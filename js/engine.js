@@ -157,6 +157,7 @@
   ];
 
   const FAIXAS = [90, 75, 60, 45, 30, 15, 0];
+  const AUTOR = 'lucaspdp';
 
   function recomendar(f, valores) {
     const recs = [];
@@ -245,6 +246,7 @@
       metricas,
       recs,
       projetada: Math.min(100, Math.round(nota + ganhoTotal)),
+      autor: chave === AUTOR ? { selo: L.autor.selo, nota: L.autor[nota >= 60 ? 'alta' : 'baixa'] } : null,
       fatos: f,
     };
   }

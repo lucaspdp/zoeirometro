@@ -81,6 +81,7 @@
     s += `<text x="126" y="98" font-family="${SERIFA}" font-size="25" fill="${COR.papel}">${esc(cortar(l.nome, 19))}</text>`;
     s += `<text x="126" y="121" font-family="${SEM}" font-size="14" fill="${COR.papel}" fill-opacity="0.7">@${esc(l.login)}</text>`;
 
+    if (t.autor) s += `<text x="126" y="141" font-family="${SERIFA}" font-style="italic" font-size="13" fill="${COR.ouroClaro}">${esc(t.autor)}</text>`;
     s += `<text x="32" y="186" font-family="${SERIFA}" font-style="italic" font-size="21" fill="${COR.ouroClaro}">${esc(l.titulo)}</text>`;
     const cw = l.carimbo.length * 8.4 + 28;
     s += `<g transform="rotate(-4 ${32 + cw / 2} 218)"><rect x="32" y="202" width="${cw.toFixed(0)}" height="30" rx="4" fill="none" stroke="${COR.carmim}" stroke-width="2"/>

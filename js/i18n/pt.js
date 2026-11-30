@@ -76,6 +76,13 @@
       nota: (n) => `Nota ${n} de 100`,
     },
 
+    autor: {
+      selo: 'Dono do cartório',
+      alta: 'O dono do cartório foi examinado pelo próprio cartório e, vejam só, passou. A corregedoria já foi avisada. Ponto extra ele pediu, mas não levou.',
+      baixa: 'Nem sendo dono do cartório conseguiu nota boa. Pelo menos fica provado que aqui ninguém compra laudo. Ponto extra ele pediu, mas não levou.',
+      widget: 'Autor do Zoeirômetro',
+    },
+
     faixas: [
       ['Patrimônio tombado do open source', 'Aprovado com louvor', 'Não há o que zoar. Isso irrita profundamente este cartório.'],
       ['Dev raiz com firma reconhecida', 'Deferido', 'Perfil de respeito. A zoeira teve que procurar com lupa.'],
