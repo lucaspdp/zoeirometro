@@ -15,6 +15,7 @@
     data: (d, m, a) => `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${a}`,
 
     ui: {
+      contador: (n) => `${num(n)} ${n === 1 ? 'perfil ya pasó' : 'perfiles ya pasaron'} por el sello. Ninguno salió ileso.`,
       emitir: 'Emitir dictamen',
       emitindo: 'Emitiendo…',
       espera: ['Revisando el papeleo…', 'Contando repositorios abandonados…', 'Buscando la bio…', 'Entintando el sello…'],

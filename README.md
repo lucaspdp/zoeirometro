@@ -155,6 +155,7 @@ Para adicionar um idioma, copie uma das pastas de página e o arquivo correspond
 - Tudo roda no navegador de quem acessa, usando só dados públicos. Nada é enviado para servidor próprio.
 - Sem token, a API do GitHub libera 60 requisições por hora por IP. Cada análise usa de 2 a 6 e fica em cache por 15 minutos.
 - Perfis com mais de 500 repositórios são analisados pelos 500 primeiros.
+- O contador de laudos usa um serviço gratuito de terceiros (Abacus). Ele só recebe um +1 por análise, sem o nome do usuário. Se o serviço sair do ar, o contador some e o resto continua funcionando.
 
 ## Autor
 

@@ -159,6 +159,7 @@ To add a language, copy one of the page folders and the matching file in `js/i18
 - Everything runs in the visitor's browser, using public data only. Nothing is sent to a server of ours.
 - Without a token, the GitHub API allows 60 requests per hour per IP. Each analysis uses 2 to 6 and is cached for 15 minutes.
 - Profiles with more than 500 repositories are analyzed by their first 500.
+- The report counter uses a free third-party service (Abacus). It only gets a +1 per analysis, never the username. If the service goes down, the counter disappears and everything else keeps working.
 
 ## Author
 

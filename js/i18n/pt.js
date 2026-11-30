@@ -15,6 +15,7 @@
     data: (d, m, a) => `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${a}`,
 
     ui: {
+      contador: (n) => `${num(n)} ${n === 1 ? 'perfil já passou' : 'perfis já passaram'} pelo carimbo. Nenhum saiu ileso.`,
       emitir: 'Emitir laudo',
       emitindo: 'Emitindo…',
       espera: ['Conferindo a papelada…', 'Contando repositório abandonado…', 'Procurando a bio…', 'Molhando o carimbo…'],

@@ -159,6 +159,7 @@ Para añadir un idioma, copia una de las carpetas de página y el archivo corres
 - Todo corre en el navegador de quien entra, usando solo datos públicos. No se envía nada a un servidor propio.
 - Sin token, la API de GitHub permite 60 solicitudes por hora por IP. Cada análisis usa de 2 a 6 y queda en caché 15 minutos.
 - Los perfiles con más de 500 repositorios se analizan por los primeros 500.
+- El contador de dictámenes usa un servicio gratuito de terceros (Abacus). Solo recibe un +1 por análisis, nunca el nombre de usuario. Si el servicio se cae, el contador desaparece y lo demás sigue funcionando.
 
 ## Autor
 

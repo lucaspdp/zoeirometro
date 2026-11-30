@@ -239,6 +239,15 @@ button { font: inherit; cursor: pointer; }
 }
 .aviso.erro { color: #ff9db4; }
 
+.contador {
+  margin-top: 0.5rem;
+  font-family: var(--mao);
+  font-size: 1.35rem;
+  line-height: 1.25;
+  color: var(--ouro-claro);
+  rotate: -1deg;
+}
+
 /* laudo */
 
 main { position: relative; padding: 0 clamp(0.75rem, 3vw, 2rem) 4rem; }

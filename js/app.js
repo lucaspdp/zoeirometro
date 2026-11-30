@@ -8,12 +8,13 @@
 
   const API = 'https://api.github.com';
   const CACHE_MIN = 15;
+  const CONTADOR = 'https://abacus.jasoncameron.dev';
   const MAX_PAGINAS = 5;
   const semMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const form = $('guiche'), campo = $('usuario'), botao = $('emitir'), aviso = $('aviso');
   const resultado = $('resultado'), laudoEl = $('laudo'), grade = $('widgets-grade'), firma = $('firma');
-  const seletor = $('idiomas');
+  const seletor = $('idiomas'), contador = $('contador');
 
   const L = Z.idiomas[document.documentElement.lang.slice(0, 2)];
   const local = location.protocol === 'file:';
@@ -45,6 +46,18 @@
       desenharFirma(semente);
       firma.classList.remove('trocando');
     }, 600);
+  }
+
+  // 'get' só lê; 'hit' soma um. Se o serviço cair, o contador some e o resto segue igual.
+  async function contar(acao) {
+    try {
+      const r = await fetch(`${CONTADOR}/${acao}/zoeirometro/laudos`);
+      if (!r.ok) return;
+      const { value } = await r.json();
+      if (typeof value !== 'number') return;
+      contador.textContent = L.ui.contador(value);
+      contador.hidden = false;
+    } catch (e) {}
   }
 
   class Falha extends Error {
@@ -95,7 +108,7 @@
     }));
     const dados = { t: Date.now(), user, repos: enxuto };
     try { sessionStorage.setItem(chave, JSON.stringify(dados)); } catch (e) {}
-    return dados;
+    return Object.assign({ novo: true }, dados);
   }
 
   async function avatarEmbutido(url) {
@@ -383,6 +396,7 @@
       const avatar = await avatarEmbutido(dados.user.avatar_url);
       if (minha !== consulta) return;
 
+      if (dados.novo && location.hostname.endsWith('github.io')) contar('hit');
       ultimo = { dados, avatar, agora: Date.now() };
       resultado.hidden = false;
       const l = mostrar();
@@ -416,6 +430,7 @@
   });
 
   desenharFirma(Z.hash('zoeirometro'));
+  contar('get');
 
   const inicial = new URLSearchParams(location.search).get('u');
   if (inicial) emitir(inicial);

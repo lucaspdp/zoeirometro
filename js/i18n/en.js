@@ -16,6 +16,7 @@
     data: (d, m, a) => `${MESES[m - 1]} ${d}, ${a}`,
 
     ui: {
+      contador: (n) => `${num(n)} ${n === 1 ? 'profile has' : 'profiles have'} been stamped so far. None walked out unharmed.`,
       emitir: 'Issue report',
       emitindo: 'Issuing…',
       espera: ['Checking the paperwork…', 'Counting abandoned repositories…', 'Looking for a bio…', 'Inking the stamp…'],
