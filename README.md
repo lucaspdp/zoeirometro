@@ -1,5 +1,7 @@
 <div align="center">
 
+**Português** · [English](README.en.md) · [Español](README.es.md)
+
 # Zoeirômetro
 
 **O cartório que reconhece a firma do seu GitHub.**
