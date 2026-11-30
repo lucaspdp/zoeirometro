@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zoeirômetro</title>
+  <meta name="description" content="Analyze any GitHub profile: eight home-made metrics, a score from 0 to 100, a friendly roast, tips to improve and README widgets. Free, no sign-up.">
+  <meta name="theme-color" content="#0c2427">
+  <link rel="canonical" href="https://lucaspdp.github.io/zoeirometro/">
+  <link rel="alternate" hreflang="pt-BR" href="https://lucaspdp.github.io/zoeirometro/pt/">
+  <link rel="alternate" hreflang="en" href="https://lucaspdp.github.io/zoeirometro/en/">
+  <link rel="alternate" hreflang="es" href="https://lucaspdp.github.io/zoeirometro/es/">
+  <link rel="alternate" hreflang="x-default" href="https://lucaspdp.github.io/zoeirometro/">
+  <script>
+    (function () {
+      var ok = ['pt', 'en', 'es'], q = new URLSearchParams(location.search), l = q.get('lang');
+      if (ok.indexOf(l) < 0) { try { l = localStorage.getItem('zr:lang'); } catch (e) {} }
+      if (ok.indexOf(l) < 0) {
+        var n = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+        l = 'en';
+        for (var i = 0; i < n.length; i++) {
+          var c = n[i].slice(0, 2).toLowerCase();
+          if (ok.indexOf(c) >= 0) { l = c; break; }
+        }
+      }
+      q.delete('lang');
+      var s = q.toString();
+      location.replace(l + '/' + (location.protocol === 'file:' ? 'index.html' : '') + (s ? '?' + s : ''));
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230c2427' stroke='%23c9a544' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='36' fill='%23e6cf8a'%3EZ%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Caveat:wght@500;600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="pagina">
+  <main class="balcao">
+    <div class="balcao-conteudo">
+      <p class="marca">Zoeirômetro</p>
+      <h1>GitHub profile analyzer</h1>
+      <ul class="escolha">
+        <li><a href="pt/" lang="pt-BR" hreflang="pt-BR">Português</a></li>
+        <li><a href="en/" lang="en" hreflang="en">English</a></li>
+        <li><a href="es/" lang="es" hreflang="es">Español</a></li>
+      </ul>
+    </div>
+  </main>
+  </div>
+</body>
+</html>

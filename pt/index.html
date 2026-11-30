@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zoeirômetro: analisador de perfil do GitHub com nota e zoeira</title>
+  <meta name="description" content="Analise qualquer perfil do GitHub: oito métricas próprias, nota de 0 a 100, zoeira, recomendações para melhorar e widgets para o README. Grátis e sem cadastro.">
+  <meta name="keywords" content="analisador de perfil github, nota do github, estatísticas do github, github roast, widgets para readme, readme de perfil github">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="lucaspdp">
+  <link rel="author" href="https://github.com/lucaspdp">
+  <meta name="application-name" content="Zoeirômetro">
+  <meta name="theme-color" content="#0c2427">
+  <link rel="canonical" href="https://lucaspdp.github.io/zoeirometro/pt/">
+  <link rel="alternate" hreflang="pt-BR" href="https://lucaspdp.github.io/zoeirometro/pt/">
+  <link rel="alternate" hreflang="en" href="https://lucaspdp.github.io/zoeirometro/en/">
+  <link rel="alternate" hreflang="es" href="https://lucaspdp.github.io/zoeirometro/es/">
+  <link rel="alternate" hreflang="x-default" href="https://lucaspdp.github.io/zoeirometro/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zoeirômetro">
+  <meta property="og:title" content="Zoeirômetro: analisador de perfil do GitHub com nota e zoeira">
+  <meta property="og:description" content="Analise qualquer perfil do GitHub: oito métricas próprias, nota de 0 a 100, zoeira, recomendações para melhorar e widgets para o README. Grátis e sem cadastro.">
+  <meta property="og:url" content="https://lucaspdp.github.io/zoeirometro/pt/">
+  <meta property="og:image" content="https://lucaspdp.github.io/zoeirometro/img/og-pt.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Zoeirômetro: analisador de perfil do GitHub com nota e zoeira">
+  <meta name="twitter:description" content="Analise qualquer perfil do GitHub: oito métricas próprias, nota de 0 a 100, zoeira, recomendações para melhorar e widgets para o README. Grátis e sem cadastro.">
+  <meta name="twitter:image" content="https://lucaspdp.github.io/zoeirometro/img/og-pt.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Zoeirômetro","url":"https://lucaspdp.github.io/zoeirometro/pt/","description":"Analise qualquer perfil do GitHub: oito métricas próprias, nota de 0 a 100, zoeira, recomendações para melhorar e widgets para o README. Grátis e sem cadastro.","inLanguage":"pt-BR","applicationCategory":"DeveloperApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"lucaspdp","url":"https://github.com/lucaspdp"},"codeRepository":"https://github.com/lucaspdp/zoeirometro"}</script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230c2427' stroke='%23c9a544' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='36' fill='%23e6cf8a'%3EZ%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Caveat:wght@500;600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="pagina">
+  <header class="balcao">
+    <div class="firma" id="firma" aria-hidden="true"></div>
+
+    <div class="topo">
+    <a class="gh" href="https://github.com/lucaspdp/zoeirometro" rel="noopener"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span>Estrela no GitHub</span></a>
+    <nav class="idiomas" id="idiomas" aria-label="Idioma">
+      <a href="../pt/" lang="pt-BR" hreflang="pt-BR" aria-current="page">Português</a>
+      <a href="../en/" lang="en" hreflang="en">English</a>
+      <a href="../es/" lang="es" hreflang="es">Español</a>
+    </nav>
+    </div>
+
+    <div class="balcao-conteudo">
+      <p class="marca">Zoeirômetro</p>
+      <h1>Reconhecemos a firma do seu GitHub.</h1>
+      <p class="apresentacao">Este cartório examina seu perfil público com oito métricas próprias, dá uma nota de 0 a 100, zoa o que encontrar e diz o que consertar. Mesmos dados, mesmo laudo: nada aqui é sorteado.</p>
+
+      <form class="guiche" id="guiche" novalidate>
+        <label for="usuario">Usuário do GitHub</label>
+        <div class="guiche-linha">
+          <div class="campo">
+            <span aria-hidden="true">github.com/</span>
+            <input id="usuario" name="u" type="text" autocomplete="off" autocapitalize="none"
+                   spellcheck="false" maxlength="39" placeholder="seu-usuario" required>
+          </div>
+          <button type="submit" id="emitir">Emitir laudo</button>
+        </div>
+        <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </header>
+
+  <main id="resultado" hidden>
+    <article class="laudo" id="laudo" aria-live="polite"></article>
+
+    <section class="widgets" id="widgets" aria-labelledby="widgets-titulo">
+      <h2 id="widgets-titulo">Leve o laudo para o seu README</h2>
+      <p class="widgets-intro">Baixe o arquivo, coloque na raiz do repositório do seu perfil e cole o Markdown no README. Os três são imagens estáticas: para atualizar a nota, emita o laudo de novo e troque o arquivo.</p>
+      <div class="widgets-grade" id="widgets-grade"></div>
+    </section>
+
+    <aside class="apoio">
+      <h2>Gostou do laudo?</h2>
+      <p>O Zoeirômetro é aberto e gratuito. Uma estrela no repositório ajuda mais gente a encontrar.</p>
+      <div class="apoio-acoes">
+        <a class="apoio-estrela" href="https://github.com/lucaspdp/zoeirometro" rel="noopener"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Dar uma estrela no GitHub</a>
+        <a href="https://github.com/lucaspdp/zoeirometro" rel="noopener">Ver o código</a>
+      </div>
+    </aside>
+  </main>
+
+  <section class="sobre" aria-labelledby="sobre-titulo">
+    <h2 id="sobre-titulo">O que o cartório examina</h2>
+    <ul>
+        <li>
+          <h3>Vitrine</h3>
+          <p>O quanto o perfil se apresenta: nome, bio, local, site, contato e README de perfil.</p>
+        </li>
+        <li>
+          <h3>Capricho</h3>
+          <p>O acabamento dos repositórios próprios: descrição, licença, tópicos e site.</p>
+        </li>
+        <li>
+          <h3>Pulso</h3>
+          <p>Se o perfil está vivo: quão recente foi o último push e quantos projetos se mexeram em 12 meses.</p>
+        </li>
+        <li>
+          <h3>Zeladoria</h3>
+          <p>Quanto do acervo está cuidado em vez de largado: projeto parado há mais de 2 anos e não arquivado conta contra.</p>
+        </li>
+        <li>
+          <h3>Fama</h3>
+          <p>O alcance do perfil: estrelas somadas nos repositórios próprios e número de seguidores.</p>
+        </li>
+        <li>
+          <h3>Autoria</h3>
+          <p>Quanto do perfil é trabalho seu, e não fork do trabalho dos outros.</p>
+        </li>
+        <li>
+          <h3>Repertório</h3>
+          <p>Em quantas linguagens diferentes seus repositórios próprios foram escritos.</p>
+        </li>
+        <li>
+          <h3>Tração</h3>
+          <p>Se os projetos andam sozinhos: índice h de estrelas e forks que outras pessoas fizeram.</p>
+        </li>
+    </ul>
+  </section>
+
+  <footer class="rodape">
+    <p>O Zoeirômetro lê só dados públicos pela API do GitHub, direto do seu navegador. Nada é guardado em servidor. A zoeira é sobre o perfil, nunca sobre a pessoa.</p>
+    <ul class="rodape-links" aria-label="Projeto no GitHub">
+      <li>Feito por <a href="https://github.com/lucaspdp" rel="noopener author">@lucaspdp</a></li>
+      <li><a href="https://github.com/lucaspdp/zoeirometro" rel="noopener">Código-fonte</a></li>
+      <li><a href="https://github.com/lucaspdp/zoeirometro/stargazers" rel="noopener">Dar uma estrela</a></li>
+      <li><a href="https://github.com/lucaspdp/zoeirometro/issues/new" rel="noopener">Reportar um problema</a></li>
+    </ul>
+  </footer>
+  </div>
+
+  <script src="../js/engine.js"></script>
+  <script src="../js/i18n/pt.js"></script>
+  <script src="../js/widgets.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>
