@@ -471,6 +471,7 @@ main { position: relative; padding: 0 clamp(0.75rem, 3vw, 2rem) 4rem; }
 .widgets { max-width: 56rem; margin: 5rem auto 0; }
 .widgets h2 { font-family: var(--serifa); font-weight: 500; font-size: clamp(1.9rem, 4.4vw, 2.75rem); line-height: 1.05; }
 .widgets-intro { margin-top: 0.9rem; max-width: 40rem; color: rgb(226 234 214 / 0.8); }
+.widgets-intro a { color: var(--ouro-claro); }
 .widgets-grade {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -54,7 +54,54 @@ Depois do laudo dá para baixar três imagens (SVG ou PNG) e copiar o Markdown p
 
 </div>
 
-São arquivos estáticos: para atualizar a nota é só gerar de novo e trocar o arquivo. As imagens acima são de um perfil fictício.
+As imagens acima são de um perfil fictício.
+
+### Widgets sempre atualizados
+
+Os arquivos baixados pelo site são estáticos. Para não precisar gerar de novo na mão, o projeto tem uma GitHub Action que refaz os três widgets e faz o commit só quando algo mudou.
+
+No repositório do seu perfil (aquele com o seu nome de usuário), crie `.github/workflows/zoeirometro.yml`:
+
+```yaml
+name: Zoeirômetro
+
+on:
+  schedule:
+    - cron: '0 6 * * 1' # toda segunda, 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  widgets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lucaspdp/zoeirometro@main
+        with:
+          lang: pt
+```
+
+Depois é só referenciar os arquivos no README do perfil:
+
+```markdown
+[![Meu laudo no Zoeirômetro](./zoeirometro-carteirinha.svg)](https://lucaspdp.github.io/zoeirometro/?u=SEU-USUARIO)
+```
+
+| Opção | Padrão | Para que serve |
+| --- | --- | --- |
+| `username` | dono do repositório | Usuário a analisar |
+| `lang` | `pt` | Idioma dos widgets: `pt`, `en` ou `es` |
+| `output-dir` | `.` | Pasta onde os SVGs são gravados |
+| `commit` | `true` | Faz commit e push quando algum widget muda |
+| `commit-message` | `Atualiza widgets do Zoeirômetro` | Mensagem do commit |
+
+Os arquivos gerados são `zoeirometro-carteirinha.svg`, `zoeirometro-radar.svg` e `zoeirometro-selo.svg`. Dá para rodar o mesmo gerador na sua máquina:
+
+```
+node scripts/gerar-widgets.js seu-usuario pt pasta-de-saida
+```
 
 ## Idiomas
 
@@ -93,6 +140,8 @@ js/engine.js      métricas, pesos e recomendações
 js/i18n/          textos e piadas de cada idioma
 js/widgets.js     rosácea e widgets em SVG
 js/app.js         API do GitHub, tela e downloads
+scripts/          gerador de widgets para rodar fora do navegador
+action.yml        a GitHub Action
 img/              imagens de compartilhamento
 sitemap.xml
 ```
