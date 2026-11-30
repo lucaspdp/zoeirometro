@@ -374,10 +374,26 @@
     return l;
   }
 
+  // aceita o usuário puro, @usuario ou um link colado (perfil, repositório ou Pages)
+  function extrairUsuario(texto) {
+    const t = texto.trim();
+    const link = t.match(/^(?:https?:\/\/)?(?:www\.)?github\.com\/(?:orgs\/)?([^\/?#\s]+)/i);
+    if (link) return link[1];
+    const pages = t.match(/^(?:https?:\/\/)?([a-z\d-]+)\.github\.io(?:[\/?#]|$)/i);
+    if (pages) return pages[1];
+    return t.replace(/^@/, '');
+  }
+
+  campo.addEventListener('input', () => {
+    if (!/[\/@\s]/.test(campo.value)) return;
+    const limpo = extrairUsuario(campo.value);
+    if (limpo !== campo.value) campo.value = limpo;
+  });
+
   let consulta = 0;
 
   async function emitir(login) {
-    login = login.trim().replace(/^@/, '').replace(/^https?:\/\/github\.com\//i, '').replace(/\/.*$/, '');
+    login = extrairUsuario(login);
     if (!/^[a-z\d](?:[a-z\d-]{0,38})$/i.test(login)) {
       avisar(L.ui.erroInvalido, true);
       campo.focus();
